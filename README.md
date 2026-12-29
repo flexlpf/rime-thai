@@ -72,16 +72,16 @@ patch:
 | **กรุงเทพฯ** | 曼谷 | `krungthep` | `grungtheep` | `krung1theep3` | `kt` / `krth` |
 | **ใบเสนอราคา** | 报价单 | `baisanoerakha` | `baisanerrakha` | `bai1sa2noee5raa1khaa1` | `bsnrk` |
 
-##### 2. 声调过滤（1 ~ 5 数字或字母快捷键）
-日常输入无需打声调；若同音词较多，可在音节末尾输入数字 `1~5`（或对应字母键 `v / x / q / f / r`）精确筛选：
+##### 2. 声调过滤（`1`–`5`）与候选选词键（`6`–`0`）
+日常输入无需打声调；若同音词较多，可在音节末尾输入数字 `1`–`5` 精确筛选（已移除旧版字母声调快捷键，避免与 `er` 等拼写冲突）。候选栏每页显示 **5 项**，使用数字 **`6`–`0`** 选择第 1–5 个候选词（空格键仍可上屏第 1 个候选词；`-`/`=` 或 `,`/`.` 翻页）：
 
-| 声调数字 | 字母快捷键 | 泰语声调名称 | IPA 调值 | 输入示例 |
-| :---: | :---: | :--- | :---: | :--- |
-| **`1`** | `v` | สามัญ (中平调 Mid) | `˧` (33) | `maa1` → มา |
-| **`2`** | `x` | เอก (低平调 Low) | `˨˩` (21) | `mai2` → ใหม่ |
-| **`3`** | `q` | โท (降调 Falling) | `˥˩` (51) | `mai3` → ไม่ / ม่าย |
-| **`4`** | `f` | ตรี (高平调 High) | `˦˥` (45) | `maa4` → ม้า, `naam4` → น้ำ |
-| **`5`** | `r` | จัตวา (升调 Rising) | `˩˩˦` (114) | `maa5` → หมา, `mai5` → ไหม |
+| 声调数字 | 泰语声调名称 | IPA 调值 | 输入示例 |
+| :---: | :--- | :---: | :--- |
+| **`1`** | สามัญ (中平调 Mid) | `˧` (33) | `maa1` → มา |
+| **`2`** | เอก (低平调 Low) | `˨˩` (21) | `mai2` → ใหม่ |
+| **`3`** | โท (降调 Falling) | `˥˩` (51) | `mai3` → ไม่ / ม่าย |
+| **`4`** | ตรี (高平调 High) | `˦˥` (45) | `maa4` → ม้า, `naam4` → น้ำ |
+| **`5`** | จัตวา (升调 Rising) | `˩˩˦` (114) | `maa5` → หมา, `mai5` → ไหม |
 
 ##### 3. 单字拆字输入（44 辅音、元音部件、声调符号、泰文数字）
 遇到词库未收录的人名、地名或生僻字时，支持逐字拆字输入：
@@ -95,13 +95,17 @@ patch:
 - **元音符号部件**：
   - `saraa` (`ะ`), `saraaa` / `aa` (`า`), `maihanakat` / `hanakat` (`ั`), `saraam` (`ำ`), `sarai` (`ิ`), `saraii` (`ี`), `saraue` (`ึ`), `sarauee` (`ื`), `sarau` (`ุ`), `sarauu` (`ู`), `sarae` (`เ`), `saraae` (`แ`), `sarao` (`โ`), `maimuan` (`ใ`), `maimalai` (`ไ`), `rue` (`ฤ`), `lue` (`ฦ`)。
 - **声调与控制符号**：
-  - `maiek` / `tone2` (`่`)、`maitho` / `tone3` (`้`)、`maitri` / `tone4` (`๊`)、`maichattawa` / `tone5` (`๋`)、`maitaikhu` (`็`)、`karan` (`์`)、`maiyamok` (`ๆ`)、`paiyannoi` (`ฯ`)、`paiyanyai` (`ฯลฯ`)、`baht` 或按 `\` 键 (`฿`)。
+  - `maiek` / `tone2` (`่`)、`maitho` / `tone3` (`้`)、`maitri` / `tone4` (`๊`)、`maichattawa` / `tone5` (`๋`)、`maitaikhu` (`็`)、`karan` (`์`)、`maiyamok` (`ๆ`)、`paiyannoi` (`ฯ`)、`paiyanyai` (`ฯลฯ`)、`baht` (`฿`)。
+- **半角标点与泰语专用符号**（`thai_roman` / `thai_roman_fuzzy`）：
+  - 半角状态下所有常规标点均直接输出半角 ASCII 符号（不会输出中文全角标点，包括 `%`、`*`、`/` 等）。
+  - 按 **`$`** 弹出货币符号菜单（首项 **`฿`**，以及 `$`、`€`、`£`、`¥`）。
+  - 按 **`\`** 弹出泰语专用符号菜单（`฿`、`ฯ`、`ๆ`、`ฯลฯ`、`๏`、`๚`、`๛`、`\`）。
 - **泰文数字 (`๐`~`๙`)**：
   - `sun` (`๐`), `nueng` (`๑`), `song` (`๒`), `sam` (`๓`), `si` (`๔`), `ha` (`๕`), `hok` (`๖`), `chet` (`๗`), `paet` (`๘`), `kao` (`๙`)。
 
 ##### 4. 泰语发音提示开关（`spelling_hints`）
 默认候选词右侧会显示泰语罗马音与声调提示（如 `สวัสดี [sa2 wat2 dii1]`）。
-- 如需关闭提示，可将 `thai_roman.schema.yaml` 中的 `spelling_hints: 8` 改为 `0`，或在用户文件夹新建 `thai_roman.custom.yaml`：
+- 如需关闭提示，可将 `thai_roman.schema.yaml`（或 `thai_roman_fuzzy.schema.yaml`）中的 `spelling_hints: 8` 改为 `0`，或在用户文件夹新建 `thai_roman.custom.yaml` / `thai_roman_fuzzy.custom.yaml`：
   ```yaml
   patch:
     translator/spelling_hints: 0
@@ -137,6 +141,13 @@ patch:
 2. **键盘布局国家标准**：泰国工业标准学会 TIS 820-2538 (*Standard for Thai Character Keys on Computer Keyboards - Kedmanee Layout*, 1995)。
 3. **词汇与词频语料库**：朱拉隆功大学语言学系泰国国家语料库 (Thai National Corpus, TNC)，词频表引自 `pythainlp/corpus/tnc_freq.txt` (CC0-1.0 Public Domain)。
 4. **审校发音词典**：Charin Polpanumas & AWS Labs, `fastthaig2p_ipa.json` ([FastThaiG2P](https://github.com/awslabs/FastThaiG2P), Apache License 2.0)。
+
+#### 数据来源与许可证（Data Sources & Licenses）
+- **自有内容**：本项目方案配置（`*.schema.yaml`）、配方（`thai.recipe.yaml`）、构建脚本（`tools/build_dicts.py`）、单字/键位表（`thai_roman.chars.dict.yaml`、`thai_kedmanee.dict.yaml`）及文档采用 **[MIT License](./LICENSE)**。
+- **衍生词库 `thai_roman.words.dict.yaml`** 基于下列第三方开源数据构建，完整署名、改动说明与 **Apache License 2.0** 许可证全文见 **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)**：
+  - `fastthaig2p_ipa.json`（FastThaiG2P，Charin Polpanumas & AWS Labs）：**Apache License 2.0**（经 `tools/build_dicts.py` 转换为拉丁拼音 + `1`–`5` 声调编码，过滤非泰文与超 6 音节词，补充简拼与 25 条常用短语）。
+  - `tnc_freq.txt`（朱拉隆功大学 TNC 词频表，引自 PyThaiNLP）：PyThaiNLP `corpus_license.md` 标注为 **CC0-1.0**（仅取词频作候选排序权重，不含语料原文；原始 TNC 语料版权口径存在未尽明确之处，下游商业或大规模分发请核验上游最新声明）。
+  - PyThaiNLP 语料分发仓库：**Apache License 2.0**（仅作数据获取来源，未捆绑其源代码）。
 
 #### 鸣谢（Acknowledgements）
 - **[Rime Input Method Engine (中州韵输入法引擎)](https://rime.im/)**：感谢佛振（@lotem）及 Rime 开源社区。
@@ -203,21 +214,22 @@ You do **not** need to type tone marks for daily typing. Speller algebra automat
 | **กรุงเทพฯ** | Bangkok | `krungthep` | `grungtheep` | `krung1theep3` | `kt` / `krth` |
 | **ใบเสนอราคา** | Quotation | `baisanoerakha` | `baisanerrakha` | `bai1sa2noee5raa1khaa1` | `bsnrk` |
 
-#### Tone Filtering (1–5 or Shortcut Keys)
-To narrow down homophones, append a tone digit `1`–`5` (or letter shortcut `v / x / q / f / r`) at the end of a syllable:
-- **`1`** (`v`): Mid tone (สามัญ, `˧`) — e.g., `maa1` → มา
-- **`2`** (`x`): Low tone (เอก, `˨˩`) — e.g., `mai2` → ใหม่
-- **`3`** (`q`): Falling tone (โท, `˥˩`) — e.g., `mai3` → ไม่
-- **`4`** (`f`): High tone (ตรี, `˦˥`) — e.g., `maa4` → ม้า, `naam4` → น้ำ
-- **`5`** (`r`): Rising tone (จัตวา, `˩˩˦`) — e.g., `maa5` → หมา, `mai5` → ไหม
+#### Tone Filtering (`1`–`5`) & Candidate Selection (`6`–`0`)
+To narrow down homophones, append a tone digit `1`–`5` at the end of a syllable (legacy letter shortcuts have been removed to avoid conflicts with spellings such as `er`). Each page shows **5 candidates**, selected with **`6`–`0`** (Space still commits the 1st candidate; `-`/`=` or `,`/`.` pages through candidates):
+- **`1`**: Mid tone (สามัญ, `˧`) — e.g., `maa1` → มา
+- **`2`**: Low tone (เอก, `˨˩`) — e.g., `mai2` → ใหม่
+- **`3`**: Falling tone (โท, `˥˩`) — e.g., `mai3` → ไม่
+- **`4`**: High tone (ตรี, `˦˥`) — e.g., `maa4` → ม้า, `naam4` → น้ำ
+- **`5`**: Rising tone (จัตวา, `˩˩˦`) — e.g., `maa5` → หมา, `mai5` → ไหม
 
 #### Single-Character & Component Input
 - **44 Consonants**: Type either the consonant sound (`k`, `kh`, `ch`, `s`, `th`, `ph`, etc.) or its traditional acrophonic name (`kokai` → `ก`, `khokhai` → `ข`, `khokhwai` → `ค`, `ngongu` → `ง`, `chochan` → `จ`, `sosuea` → `ส`, `thothahan` → `ท`, `popla` → `ป`, `phophan` → `พ`, `moma` → `ม`, `roruea` → `ร`, `loling` → `ล`, `wowaen` → `ว`, `oang` → `อ`, `hohip` → `ห`, etc.).
-- **Vowels & Diacritics**: `saraa` (`ะ`), `saraaa` (`า`), `maihanakat` (`ั`), `saraam` (`ำ`), `sarai` (`ิ`), `saraii` (`ี`), `saraue` (`ึ`), `sarauee` (`ื`), `sarau` (`ุ`), `sarauu` (`ู`), `sarae` (`เ`), `saraae` (`แ`), `sarao` (`โ`), `maimuan` (`ใ`), `maimalai` (`ไ`), `maiek` (`่`), `maitho` (`้`), `maitri` (`๊`), `maichattawa` (`๋`), `maitaikhu` (`็`), `karan` (`์`), `maiyamok` (`ๆ`), `paiyannoi` (`ฯ`), `baht` or `\` (`฿`).
+- **Vowels & Diacritics**: `saraa` (`ะ`), `saraaa` (`า`), `maihanakat` (`ั`), `saraam` (`ำ`), `sarai` (`ิ`), `saraii` (`ี`), `saraue` (`ึ`), `sarauee` (`ื`), `sarau` (`ุ`), `sarauu` (`ู`), `sarae` (`เ`), `saraae` (`แ`), `sarao` (`โ`), `maimuan` (`ใ`), `maimalai` (`ไ`), `maiek` (`่`), `maitho` (`้`), `maitri` (`๊`), `maichattawa` (`๋`), `maitaikhu` (`็`), `karan` (`์`), `maiyamok` (`ๆ`), `paiyannoi` (`ฯ`), `baht` (`฿`).
+- **Half-Shape Punctuation & Thai Symbols**: In half-shape mode, standard punctuation keys (including `%`, `*`, `/`) commit direct ASCII half-width characters (no Chinese full-width punctuation). Press **`$`** for currency symbols starting with **`฿`** (`฿`, `$`, `€`, `£`, `¥`), and **`\`** for Thai special symbols (`฿`, `ฯ`, `ๆ`, `ฯลฯ`, `๏`, `๚`, `๛`, `\`).
 - **Thai Numerals (`๐`–`๙`)**: `sun` (`๐`), `nueng` (`๑`), `song` (`๒`), `sam` (`๓`), `si` (`๔`), `ha` (`๕`), `hok` (`๖`), `chet` (`๗`), `paet` (`๘`), `kao` (`๙`).
 
 #### Pronunciation Hints Toggle (`spelling_hints`)
-By default, romanized pronunciation hints are shown next to candidates (`spelling_hints: 8`). To disable them, set `translator/spelling_hints: 0` in `thai_roman.custom.yaml`.
+By default, romanized pronunciation hints are shown next to candidates (`spelling_hints: 8`). To disable them, set `translator/spelling_hints: 0` in `thai_roman.custom.yaml` (and/or `thai_roman_fuzzy.custom.yaml`).
 
 #### Fuzzy Schema (`thai_roman_fuzzy`)
 For Chinese native speakers and those accustomed to Chinese pinyin input, Thai distinguishes **aspirated vs. unaspirated** onsets (`k`–`kh`, `p`–`ph`, `t`–`th`), **voiced vs. voiceless** onsets (`b`–`p`, `d`–`t`), and **final consonants** (`p`/`t`/`k`) — contrasts that are hard to hear and involve different typing habits, so Chinese speakers often find them hard to adapt to. The fuzzy schema derives tolerant spellings via `speller/algebra` on top of the `thai_roman` lexicon (which keeps accurate codes, so candidate hints are **always accurate**):
@@ -247,6 +259,10 @@ For Chinese native speakers and those accustomed to Chinese pinyin input, Thai d
 2. **Keyboard Standard**: Thai Industrial Standards Institute, **TIS 820-2538** (*Standard for Thai Character Keys on Computer Keyboards - Kedmanee Layout*), 1995.
 3. **Word Frequency Corpus**: **Thai National Corpus (TNC)**, Department of Linguistics, Faculty of Arts, Chulalongkorn University (`pythainlp/corpus/tnc_freq.txt`, CC0-1.0 Public Domain).
 4. **IPA Pronunciation Lexicon**: Charin Polpanumas & AWS Labs, `fastthaig2p_ipa.json` ([FastThaiG2P](https://github.com/awslabs/FastThaiG2P), Apache License 2.0).
+
+#### Data Sources & Licenses
+- **First-party code, schemas, scripts, char/keyboard tables, and docs**: **[MIT License](./LICENSE)**.
+- **Derived lexicon (`thai_roman.words.dict.yaml`)**: Built from FastThaiG2P (`fastthaig2p_ipa.json`, **Apache-2.0**, converted to Latin romanization + tone digits `1`–`5` with abbreviations and 25 curated phrases), TNC word frequencies (`tnc_freq.txt`, listed as **CC0-1.0** in PyThaiNLP `corpus_license.md`, used for ranking weights only; downstream redistributors should verify upstream TNC terms), and distributed via PyThaiNLP (**Apache-2.0**). See **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)** for full notices, modification disclosures, and the complete Apache-2.0 license text.
 
 #### Acknowledgements
 - **[Rime Input Method Engine (中州韻)](https://rime.im/)**: thanks to GONG Chen (@lotem) and the Rime open-source community.
@@ -308,18 +324,19 @@ patch:
   - พิมพ์ `phasathai` → **ภาษาไทย**
   - พิมพ์ `krungthep` → **กรุงเทพฯ**
   - พิมพ์ `baisanoerakha` → **ใบเสนอราคา**
-- **การระบุเสียงวรรณยุกต์ (เลข `1`–`5` หรือปุ่มลัด `v / x / q / f / r` ท้ายพยางค์)**:
-  - `1` (`v`) = เสียงสามัญ (เช่น `maa1` → มา)
-  - `2` (`x`) = เสียงเอก (เช่น `mai2` → ใหม่)
-  - `3` (`q`) = เสียงโท (เช่น `mai3` → ไม่)
-  - `4` (`f`) = เสียงตรี (เช่น `maa4` → ม้า, `naam4` → น้ำ)
-  - `5` (`r`) = เสียงจัตวา (เช่น `maa5` → หมา, `mai5` → ไหม)
+- **การระบุเสียงวรรณยุกต์ (`1`–`5`) และปุ่มเลือกคำ (`6`–`0`)** (นำปุ่มลัดตัวอักษรเดิมออกเพื่อไม่ให้ชนกับการสะกดอย่าง `er`; แสดงหน้าละ **5 ตัวเลือก** กด **`6`–`0`** เลือกคำ, Space เลือกคำแรก, `-`/`=` หรือ `,`/`.` เปลี่ยนหน้า):
+  - `1` = เสียงสามัญ (เช่น `maa1` → มา)
+  - `2` = เสียงเอก (เช่น `mai2` → ใหม่)
+  - `3` = เสียงโท (เช่น `mai3` → ไม่)
+  - `4` = เสียงตรี (เช่น `maa4` → ม้า, `naam4` → น้ำ)
+  - `5` = เสียงจัตวา (เช่น `maa5` → หมา, `mai5` → ไหม)
 - **การพิมพ์พยัญชนะเดี่ยวทั้ง 44 ตัว สระ วรรณยุกต์ และตัวเลขไทย**:
   - พิมพ์ชื่อพยัญชนะโดยตรง เช่น `kokai` (`ก`), `khokhai` (`ข`), `khokhwai` (`ค`), `ngongu` (`ง`), `chochan` (`จ`), `sosuea` (`ส`), `thothahan` (`ท`), `popla` (`ป`), `phophan` (`พ`), `moma` (`ม`), `roruea` (`ร`), `loling` (`ล`), `wowaen` (`ว`), `oang` (`อ`), `hohip` (`ห`)
   - พิมพ์สระและวรรณยุกต์ เช่น `saraa` (`ะ`), `saraaa` (`า`), `sarai` (`ิ`), `saraii` (`ี`), `maiek` (`่`), `maitho` (`้`), `maitri` (`๊`), `maichattawa` (`๋`), `karan` (`์`), `maiyamok` (`ๆ`), `baht` (`฿`)
+  - **เครื่องหมายวรรคตอนแบบครึ่งความกว้างและสัญลักษณ์ไทย**: ปุ่มเครื่องหมายมาตรฐาน (รวม `%`, `*`, `/`) ส่งออกอักขระ ASCII ครึ่งความกว้างโดยตรง (ไม่มีเครื่องหมายเต็มความกว้างแบบจีน); กด **`$`** เพื่อเลือกสกุลเงินโดยมี **`฿`** เป็นตัวแรก และกด **`\`** เพื่อเลือกสัญลักษณ์ไทย (`฿`, `ฯ`, `ๆ`, `ฯลฯ`, `๏`, `๚`, `๛`, `\`)
   - พิมพ์ตัวเลขไทย (`๐`–`๙`) ด้วยคำอ่าน: `sun` (`๐`), `nueng` (`๑`), `song` (`๒`), `sam` (`๓`), `si` (`๔`), `ha` (`๕`), `hok` (`๖`), `chet` (`๗`), `paet` (`๘`), `kao` (`๙`)
 - **การเปิด/ปิดคำใบ้การออกเสียง (`spelling_hints`)**:
-  - หากต้องการซ่อนคำใบ้เสียงอ่านภาษาอังกฤษท้ายคำตัวเลือก ให้แก้ไขค่า `spelling_hints: 0` ในไฟล์ `thai_roman.schema.yaml` หรือกำหนดใน `thai_roman.custom.yaml`
+  - หากต้องการซ่อนคำใบ้เสียงอ่านภาษาอังกฤษท้ายคำตัวเลือก ให้แก้ไขค่า `spelling_hints: 0` ในไฟล์ `thai_roman.schema.yaml` / `thai_roman_fuzzy.schema.yaml` หรือกำหนดใน `thai_roman.custom.yaml` / `thai_roman_fuzzy.custom.yaml`
 - **ผังผ่อนปรน (`thai_roman_fuzzy`)**: สำหรับผู้พูดภาษาจีนเป็นภาษาแม่และผู้ที่คุ้นเคยกับการพิมพ์พินอินจีน ภาษาไทยมีความแตกต่างระหว่างเสียง**ธนิต / สิถิล** (`k`–`kh`, `p`–`ph`, `t`–`th`), **โฆษะ / อโฆษะ** (`b`–`p`, `d`–`t`) และ**ตัวสะกด** (`p`/`t`/`k`) ซึ่งเป็นจุดที่ฟังยากและมีความเคยชินในการพิมพ์ที่แตกต่าง จนผู้พูดภาษาจีนมักปรับตัวได้ยาก ผังนี้เพิ่มรหัสผ่อนปรนผ่าน `speller/algebra` (คลังคำเก็บรหัสแม่นยำ ทำให้คำใบ้การออกเสียง**แม่นยำเสมอ**): ตกหล่นเสียงธนิต `kh→k`, `ph→p`, `th→t` (ทางเดียว), สับสนเสียงโฆษะ-อโฆษะ `b↔p`, `d↔t` (สองทาง) และตัวสะกด `p→b`, `t→d`, `k→g` (พิมพ์ `b`/`d`/`g` ได้คำสะกดแม่นยำ `p`/`t`/`k`) โดยจงใจ**ไม่**ทำ `b↔ph` (คนส่วนใหญ่แยกได้) คำใบ้การออกเสียงของทุกคำที่ตรงด้วยการผ่อนปรนจะแสดง**อักษรโรมันที่แม่นยำ**เสมอ (เช่น พิมพ์ `krab` ได้ **ครับ** คำใบ้แสดง `khrap4` ไม่ใช่ `krab`) หากไม่ต้องการใช้ ให้เลือก `thai_roman` ตามปกติ ทั้งสองผังเปิดพร้อมกันและสลับใช้ได้ทันที
 
 ### 3. แหล่งอ้างอิงและกิตติกรรมประกาศ (References & Acknowledgements)
@@ -329,6 +346,10 @@ patch:
 2. **มาตรฐานผลิตภัณฑ์อุตสาหกรรม มอก. 820-2538 (TIS 820-2538)** ผังแป้นพิมพ์ภาษาไทยแบบเกษมณี โดยสำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม (1995)
 3. **คลังข้อมูลภาษาไทยแห่งชาติ (Thai National Corpus - TNC)** ภาควิชาภาษาศาสตร์ คณะอักษรศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย (`pythainlp/corpus/tnc_freq.txt`, CC0-1.0 Public Domain)
 4. **พจนานุกรมคำอ่านสัทอักษรสากล FastThaiG2P** โดย Charin Polpanumas และ AWS Labs, `fastthaig2p_ipa.json` ([FastThaiG2P](https://github.com/awslabs/FastThaiG2P), Apache License 2.0)
+
+#### แหล่งข้อมูลและสัญญาอนุญาต (Data Sources & Licenses)
+- **ไฟล์ต้นฉบับของโครงการ** (ผังแป้นพิมพ์ สคริปต์ ตารางอักขระ/แป้นพิมพ์ และเอกสาร): เผยแพร่ภายใต้ **[MIT License](./LICENSE)**
+- **คลังคำศัพท์ `thai_roman.words.dict.yaml`**: สร้างจาก FastThaiG2P (`fastthaig2p_ipa.json`, **Apache-2.0**, แปลงเป็นอักษรโรมัน + วรรณยุกต์ `1`–`5` พร้อมตัวย่อและวลีที่คัดสรร 25 รายการ), ตารางความถี่คำ TNC (`tnc_freq.txt`, ระบุเป็น **CC0-1.0** ใน `corpus_license.md` ของ PyThaiNLP ใช้เป็นน้ำหนักจัดอันดับเท่านั้น ผู้แจกจ่ายต่อควรตรวจสอบเงื่อนไข TNC ต้นทางล่าสุด) และจัดหาผ่าน PyThaiNLP (**Apache-2.0**) ดูรายละเอียดการแก้ไขและข้อความสัญญาอนุญาต Apache-2.0 ฉบับเต็มได้ที่ **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)**
 
 #### กิตติกรรมประกาศ (Acknowledgements)
 - **[Rime Input Method Engine (中州韻)](https://rime.im/)**: ขอขอบคุณ GONG Chen (@lotem) และชุมชนโอเพนซอร์สของ Rime
@@ -340,7 +361,7 @@ patch:
 
 ## 📜 License
 
-Released under the **[MIT License](./LICENSE)**. Upstream linguistic datasets are used in accordance with their respective open licenses (CC0-1.0 and Apache License 2.0).
+First-party code, schemas, scripts, character/keyboard tables, and documentation are released under the **[MIT License](./LICENSE)**. Third-party datasets used to build `thai_roman.words.dict.yaml` (including modification disclosures, TNC upstream caveats, and the full Apache License 2.0 text) are documented in **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)**.
 
 ---
 

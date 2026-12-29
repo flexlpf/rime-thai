@@ -65,16 +65,16 @@ The lexicon is encoded with **RTGS (Royal Society of Thailand transcription) + l
 | **กรุงเทพฯ** | Bangkok | `krungthep` | `grungtheep` | `krung1theep3` | `kt` / `krth` |
 | **ใบเสนอราคา** | Quotation | `baisanoerakha` | `baisanerrakha` | `bai1sa2noee5raa1khaa1` | `bsnrk` |
 
-#### B. Tone Filtering (1–5 or Shortcut Keys)
-To narrow down homophones, append a tone digit `1`–`5` (or letter shortcut `v / x / q / f / r`) at the end of a syllable:
+#### B. Tone Filtering (`1`–`5`) & Candidate Selection (`6`–`0`)
+To narrow down homophones, append a tone digit `1`–`5` at the end of a syllable (legacy letter shortcuts have been removed to avoid conflicts with spellings such as `er`). Each page shows **5 candidates**, selected with **`6`–`0`** (Space still commits the 1st candidate; `-`/`=` or `,`/`.` pages through candidates):
 
-| Tone Number | Shortcut Key | Thai Tone Name | IPA Pitch | Example |
-| :---: | :---: | :--- | :---: | :--- |
-| **`1`** | `v` | สามัญ (Mid Tone) | `˧` (33) | `maa1` → มา |
-| **`2`** | `x` | เอก (Low Tone) | `˨˩` (21) | `mai2` → ใหม่ |
-| **`3`** | `q` | โท (Falling Tone) | `˥˩` (51) | `mai3` → ไม่ / ม่าย |
-| **`4`** | `f` | ตรี (High Tone) | `˦˥` (45) | `maa4` → ม้า, `naam4` → น้ำ |
-| **`5`** | `r` | จัตวา (Rising Tone) | `˩˩˦` (114) | `maa5` → หมา, `mai5` → ไหม |
+| Tone Number | Thai Tone Name | IPA Pitch | Example |
+| :---: | :--- | :---: | :--- |
+| **`1`** | สามัญ (Mid Tone) | `˧` (33) | `maa1` → มา |
+| **`2`** | เอก (Low Tone) | `˨˩` (21) | `mai2` → ใหม่ |
+| **`3`** | โท (Falling Tone) | `˥˩` (51) | `mai3` → ไม่ / ม่าย |
+| **`4`** | ตรี (High Tone) | `˦˥` (45) | `maa4` → ม้า, `naam4` → น้ำ |
+| **`5`** | จัตวา (Rising Tone) | `˩˩˦` (114) | `maa5` → หมา, `mai5` → ไหม |
 
 #### C. Single-Character & Component Input (44 Consonants, Vowels, Tones, Digits)
 - **44 Thai Consonants (2 ways to type)**:
@@ -85,13 +85,17 @@ To narrow down homophones, append a tone digit `1`–`5` (or letter shortcut `v 
      - Low class: `khokhwai` (`ค`), `khokhon` (`ฅ`), `khorakhang` (`ฆ`), `ngongu` (`ง`), `chochang` (`ช`), `soso` (`ซ`), `chochoe` (`ฌ`), `yoying` (`ญ`), `montho` (`ฑ`), `thophuthao` (`ฒ`), `nonen` (`ณ`), `thothahan` (`ท`), `thothong` (`ธ`), `nonu` (`น`), `phophan` (`พ`), `fofan` (`ฟ`), `phosamphao` (`ภ`), `moma` (`ม`), `yoyak` (`ย`), `roruea` (`ร`), `loling` (`ล`), `wowaen` (`ว`), `lochula` (`ฬ`), `honokhuk` (`ฮ`)
 - **Vowel & Tone Marks**:
   - `saraa` (`ะ`), `saraaa` / `aa` (`า`), `maihanakat` (`ั`), `saraam` (`ำ`), `sarai` (`ิ`), `saraii` (`ี`), `saraue` (`ึ`), `sarauee` (`ื`), `sarau` (`ุ`), `sarauu` (`ู`), `sarae` (`เ`), `saraae` (`แ`), `sarao` (`โ`), `maimuan` (`ใ`), `maimalai` (`ไ`), `rue` (`ฤ`), `lue` (`ฦ`).
-  - `maiek` / `tone2` (`่`), `maitho` / `tone3` (`้`), `maitri` / `tone4` (`๊`), `maichattawa` / `tone5` (`๋`), `maitaikhu` (`็`), `karan` (`์`), `maiyamok` (`ๆ`), `paiyannoi` (`ฯ`), `paiyanyai` (`ฯลฯ`), `baht` or `\` (`฿`).
+  - `maiek` / `tone2` (`่`), `maitho` / `tone3` (`้`), `maitri` / `tone4` (`๊`), `maichattawa` / `tone5` (`๋`), `maitaikhu` (`็`), `karan` (`์`), `maiyamok` (`ๆ`), `paiyannoi` (`ฯ`), `paiyanyai` (`ฯลฯ`), `baht` (`฿`).
+- **Half-Shape Punctuation & Thai Symbols** (`thai_roman` / `thai_roman_fuzzy`):
+  - In half-shape mode, standard punctuation keys (including `%`, `*`, `/`) commit direct ASCII half-width characters (no Chinese full-width punctuation).
+  - Press **`$`** for currency symbols starting with **`฿`** (`฿`, `$`, `€`, `£`, `¥`).
+  - Press **`\`** for Thai special symbols (`฿`, `ฯ`, `ๆ`, `ฯลฯ`, `๏`, `๚`, `๛`, `\`).
 - **Thai Numerals (`๐`–`๙`)**:
   - `sun` (`๐`), `nueng` (`๑`), `song` (`๒`), `sam` (`๓`), `si` (`๔`), `ha` (`๕`), `hok` (`๖`), `chet` (`๗`), `paet` (`๘`), `kao` (`๙`).
 
 #### D. Pronunciation Hints Toggle (`spelling_hints`)
 By default, romanized pronunciation hints are shown next to candidates (e.g., `สวัสดี [sa2 wat2 dii1]`).
-- To disable hints, change `spelling_hints: 8` to `0` in `thai_roman.schema.yaml`, or create `thai_roman.custom.yaml`:
+- To disable hints, change `spelling_hints: 8` to `0` in `thai_roman.schema.yaml` (or `thai_roman_fuzzy.schema.yaml`), or create `thai_roman.custom.yaml` / `thai_roman_fuzzy.custom.yaml`:
   ```yaml
   patch:
     translator/spelling_hints: 0
@@ -159,6 +163,10 @@ Follows the Thai Industrial Standard **TIS 820-2538 (Kedmanee)** layout with dir
 
 ---
 
-## 4. License
+## 4. Data Sources & Licenses
 
-Released under the **[MIT License](./LICENSE)**. Upstream linguistic datasets are used in accordance with their respective open licenses (CC0-1.0 and Apache License 2.0).
+- **First-Party Materials ([MIT License](./LICENSE))**: Copyright (c) 2026 Flex Liu (劉鵬飛). Covers `*.schema.yaml`, `thai.recipe.yaml`, `thai_roman.dict.yaml`, `thai_roman_fuzzy.dict.yaml`, `thai_roman.chars.dict.yaml`, `thai_kedmanee.dict.yaml`, `tools/build_dicts.py`, and documentation.
+- **Derived Word Lexicon (`thai_roman.words.dict.yaml`)**: Built by `tools/build_dicts.py` from the following third-party open datasets. Full attribution, modification notices, and the verbatim **Apache License 2.0** text are included in **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)**:
+  - **FastThaiG2P IPA Dictionary** (`fastthaig2p_ipa.json`, Charin Polpanumas & AWS Labs): **Apache License 2.0** — converted into RTGS/Paiboon-compatible Latin syllables + tone digits `1`–`5`, filtered for Thai words up to 6 syllables, augmented with explicit abbreviations and 25 curated everyday/business phrases.
+  - **TNC Word Frequency List** (`tnc_freq.txt`, Chulalongkorn University, via PyThaiNLP): Listed as **CC0-1.0** in PyThaiNLP's `corpus_license.md` — used strictly as numeric ranking weights (no raw corpus text). Downstream commercial or large-scale redistributors should independently verify the latest upstream TNC licensing terms.
+  - **PyThaiNLP**: **Apache License 2.0** — upstream distribution host for the two corpus files above (no PyThaiNLP code is bundled).

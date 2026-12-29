@@ -4,7 +4,7 @@
 schema:
   schema_id: thai_roman_fuzzy
   name: 泰語拼音·模糊音
-  version: "2026.11.13"
+  version: "2026.12.29"
   author:
     - Flex Liu (劉鵬飛)
   description: |-
@@ -12,7 +12,7 @@ schema:
     在 thai_roman 基礎上，針對中文母語者常見聽辨錯誤提供模糊音：
       kh→k、ph→p、th→t（送氣漏 h）；b↔p、d↔t（清濁不分）；尾輔音 b/d/g→p/t/k
     其餘能力與 thai_roman 相同：忽略聲調盲打、長短元音容錯、首字母簡拼、44 輔音及元音單字拆字輸入
-    聲調數字：1=中平 (สามัญ) 2=低平 (เอก) 3=降調 (โท) 4=高平 (ตรี) 5=升調 (จัตวา)
+    聲調數字：1=中平 (สามัญ) 2=低平 (เอก) 3=降調 (โท) 4=高平 (ตรี) 5=升調 (จัตวา)；候選選詞鍵：6-0
 
 switches:
   - name: ascii_mode
@@ -22,10 +22,7 @@ switches:
     states: [ 半角, 全角 ]
   - name: ascii_punct
     reset: 0
-    states: [ 。，, ．， ]
-  - name: show_pronunciation
-    reset: 1
-    states: [ 無注音, 顯示注音 ]
+    states: [ ฿., ., ]
 
 engine:
   processors:
@@ -47,39 +44,36 @@ engine:
     - punct_translator
     - script_translator
   filters:
-    - simplifier@hide_pronunciation
     - uniquifier
 
-hide_pronunciation:
-  option_name: show_pronunciation
-  tips: none
-  tags: [ abc ]
+menu:
+  page_size: 5
+  alternative_select_keys: "67890"
 
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcba12345
   initials: zyxwvutsrqponmlkjihgfedcba
   delimiter: " '"
   algebra:
-    # 1. 常見拼寫習慣容錯 (Paiboon / 英語習慣 -> RTGS 標準底層)
-    - derive/uea/eua/             # เอือ: uea <-> eua
-    - derive/ue(?!a)/eu/          # อือ/อึ: ue <-> eu
-    - derive/ae/ea/               # แอ: ae <-> ea
-    - derive/oe/er/               # เออ: oe <-> er
-    - derive/([kptbdmngnsrlwyfh])o([ptkmnng1-5])/$1or$2/  # ออ 閉音節容錯: khop <-> khorp, thon <-> thorn
-    - derive/([kptbdmngnsrlwyfh])oo([1-5])/$1or$2/        # ออ 開音節容錯: khoo <-> khor
-
-    # 2. 清濁/不送氣塞音拼寫容錯 (Paiboon 習慣: bp -> p, dt -> t, g -> k, j -> ch)
-    - derive/^p(?!h)/bp/
-    - derive/^t(?!h)/dt/
-    - derive/^k(?!h)/g/
-    - derive/^ch/j/
-
-    # 3. 長短元音容錯 (長元音雙寫可簡打為單字母：aa->a, ii->i, uu->u, ee->e, oo->o)
+    # 1. 長短元音容錯（排在元音拼寫容錯之前，使 oee/uee/aee/oo 先歸約為 oe/ue/ae/o）
     - derive/aa/a/
     - derive/ii/i/
     - derive/uu/u/
     - derive/ee/e/
     - derive/oo/o/
+
+    # 2. 常見拼寫習慣容錯 (Paiboon / 英語習慣 -> RTGS 標準底層)
+    - derive/uea/eua/             # เอือ: uea <-> eua
+    - derive/ue(?![ae])/eu/       # อือ/อึ: ue/uee <-> eu（避免 uee 產生冗餘 eue）
+    - derive/ae(?!e)/ea/          # แอ: ae/aee <-> ea（避免 aee 產生冗餘 eae）
+    - derive/oe(?!e)/er/          # เออ: oe/oee <-> er（避免 oee 產生冗餘 ere）
+    - derive/([kptbdmngnsrlwyfh])o([ptkmnng1-5])/$1or$2/  # ออ 開/閉音節容錯: khop/khoop <-> khorp, kho/khoo <-> khor, thon/thoon <-> thorn
+
+    # 3. 清濁/不送氣塞音拼寫容錯 (Paiboon 習慣: bp -> p, dt -> t, g -> k, j -> ch)
+    - derive/^p(?!h)/bp/
+    - derive/^t(?!h)/dt/
+    - derive/^k(?!h)/g/
+    - derive/^ch/j/
 
     # 4. 忽略聲調輸入（預設支援只打輔音+元音盲打，最符合日常輸入習慣）
     - derive/[1-5]$//
@@ -89,18 +83,12 @@ speller:
     - abbrev/^([khptc]h).+$/$1/
     - abbrev/^(ng).+$/$1/
 
-    # 6. 聲調符號快捷鍵映射（可選用 v/x/q/f/r 代替 1/2/3/4/5）
-    - derive/1$/v/
-    - derive/2$/x/
-    - derive/3$/q/
-    - derive/4$/f/
-    - derive/5$/r/
-
-    # 7. 模糊音容錯（僅模糊版）。排序至關重要：
-    #    清濁規則在前、送氣規則在後，避免 ph→p→b、th→t→d 鏈式污染（輸入 b 不應出現 พ/ผ/ภ）
-    - derive/^b/p/               # บ <-> ป（清濁不分，雙向）
+    # 6. 模糊音容錯（僅模糊版）。排序至關重要：
+    #    清濁規則在前、送氣規則在後，避免 ph→p→b、th→t→d 鏈式污染（輸入 b 不應出現 พ/ผ/ภ）；
+    #    (?!p)/(?!t) 避免 Paiboon 的 bp/dt 被鏈式轉成無意義的 pp/tt
+    - derive/^b(?!p)/p/          # บ <-> ป（清濁不分，雙向）
     - derive/^p(?!h)/b/
-    - derive/^d/t/               # ด <-> ต（清濁不分，雙向）
+    - derive/^d(?!t)/t/          # ด <-> ต（清濁不分，雙向）
     - derive/^t(?!h)/d/
     - derive/^kh/k/              # ข/ค/ฆ -> ก（送氣漏 h，單向）
     - derive/^ph/p/              # ผ/พ/ภ -> ป（送氣漏 h，單向）
@@ -120,20 +108,42 @@ translator:
   spelling_hints: 8
   comment_format:
     - xform/^~//
-  preedit_format:
-    - xform/([a-z])v(\s|$)/${1}1$2/
-    - xform/([a-z])x(\s|$)/${1}2$2/
-    - xform/([a-z])q(\s|$)/${1}3$2/
-    - xform/([a-z])f(\s|$)/${1}4$2/
-    - xform/([a-z])r(\s|$)/${1}5$2/
 
 punctuator:
   import_preset: default
   half_shape:
+    ",": { commit: "," }
+    ".": { commit: "." }
+    "?": { commit: "?" }
+    "!": { commit: "!" }
+    ";": ";"
+    ":": ":"
+    "(": "("
+    ")": ")"
+    "[": "["
+    "]": "]"
+    "{": "{"
+    "}": "}"
+    "<": "<"
+    ">": ">"
+    "\"": "\""
+    "'": "'"
+    "-": "-"
+    "_": "_"
     "%": "%"
     "*": "*"
     "/": "/"
-    "\\": [ "฿", "ฯ", "ๆ", "๏", "๚", "๛" ]
+    "+": "+"
+    "=": "="
+    "@": "@"
+    "#": "#"
+    "&": "&"
+    "^": "^"
+    "~": "~"
+    "|": "|"
+    "`": "`"
+    "$": [ "฿", "$", "€", "£", "¥" ]
+    "\\": [ "฿", "ฯ", "ๆ", "ฯลฯ", "๏", "๚", "๛", "\\" ]
 
 key_binder:
   import_preset: default

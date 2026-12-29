@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-29
+
+### Added
+
+- `THIRD_PARTY_NOTICES.md` with full Apache License 2.0 text, modification disclosures, and TNC upstream licensing caveats; added Data Sources & Licenses sections to `README.md`, `README.en.md`, and `README.th.md`.
+- Candidate selection keys `6`–`0` (`menu.page_size: 5`, `menu.alternative_select_keys: "67890"`) in `thai_roman` and `thai_roman_fuzzy` so digits `1`–`5` are dedicated exclusively to tones.
+- Full 32-key Thai/ASCII half-shape punctuation table in both phonetic schemas, with `$` opening currency symbols starting with `฿` (`฿`, `$`, `€`, `£`, `¥`) and `\` expanded to `฿`, `ฯ`, `ๆ`, `ฯลฯ`, `๏`, `๚`, `๛`, `\`.
+
+### Changed
+
+- Reordered `speller/algebra` so long-vowel simplification (`aa`/`ii`/`uu`/`ee`/`oo`) runs before vowel-variant rules, and updated `switches/ascii_punct` labels to `[ ฿., ., ]`.
+
+### Fixed
+
+- `derive/oe/er/`, `ue/eu`, `ae/ea`, and `o/or` failures on long-vowel entries (`oee`/`uee`/`aee`/`oo`), and eliminated the `er` conflict with the former `r` tone shortcut.
+- Chinese full-width punctuation leaking into half-shape mode in `thai_roman` and `thai_roman_fuzzy`.
+- Chained `bp → pp` / `dt → tt` artifacts in `thai_roman_fuzzy` via `^b(?!p)/p/` and `^d(?!t)/t/`.
+
+### Removed
+
+- Unreliable letter tone shortcuts (`v`/`x`/`q`/`f`/`r`) and `translator/preedit_format`.
+- Non-functional `show_pronunciation` switch and dead `simplifier@hide_pronunciation` filter (pronunciation hints continue to be controlled via `translator/spelling_hints`).
+
 ## [1.0.2] - 2026-11-13
 
 ### Added
@@ -52,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Kedmanee grave key mapping: `` ` `` → `_` and `~` → `%` per TIS 820-2538.
 
+[1.0.3]: https://github.com/flexlpf/rime-thai/compare/V1.0.2...V1.0.3
 [1.0.2]: https://github.com/flexlpf/rime-thai/compare/V1.0.1...V1.0.2
 [1.0.1]: https://github.com/flexlpf/rime-thai/compare/V1.0.0...V1.0.1
 [1.0.0]: https://github.com/flexlpf/rime-thai/releases/tag/V1.0.0
