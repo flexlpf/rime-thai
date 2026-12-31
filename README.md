@@ -145,7 +145,7 @@ patch:
 #### 数据来源与许可证（Data Sources & Licenses）
 - **自有内容**：本项目方案配置（`*.schema.yaml`）、配方（`thai.recipe.yaml`）、构建脚本（`tools/build_dicts.py`）、单字/键位表（`thai_roman.chars.dict.yaml`、`thai_kedmanee.dict.yaml`）及文档采用 **[MIT License](./LICENSE)**。
 - **衍生词库 `thai_roman.words.dict.yaml`** 基于下列第三方开源数据构建，完整署名、改动说明与 **Apache License 2.0** 许可证全文见 **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)**：
-  - `fastthaig2p_ipa.json`（FastThaiG2P，Charin Polpanumas & AWS Labs）：**Apache License 2.0**（经 `tools/build_dicts.py` 转换为拉丁拼音 + `1`–`5` 声调编码，过滤非泰文与超 6 音节词，补充简拼与 25 条常用短语）。
+  - `fastthaig2p_ipa.json`（FastThaiG2P，Charin Polpanumas & AWS Labs）：**Apache License 2.0**（经 `tools/build_dicts.py` 转换为拉丁拼音 + `1`–`5` 声调编码，过滤非泰文与超 6 音节词，生成简拼，并手动补充 26 条短语和地名）。
   - `tnc_freq.txt`（朱拉隆功大学 TNC 词频表，引自 PyThaiNLP）：PyThaiNLP `corpus_license.md` 标注为 **CC0-1.0**（仅取词频作候选排序权重，不含语料原文；原始 TNC 语料版权口径存在未尽明确之处，下游商业或大规模分发请核验上游最新声明）。
   - PyThaiNLP 语料分发仓库：**Apache License 2.0**（仅作数据获取来源，未捆绑其源代码）。
 
@@ -262,7 +262,7 @@ For Chinese native speakers and those accustomed to Chinese pinyin input, Thai d
 
 #### Data Sources & Licenses
 - **First-party code, schemas, scripts, char/keyboard tables, and docs**: **[MIT License](./LICENSE)**.
-- **Derived lexicon (`thai_roman.words.dict.yaml`)**: Built from FastThaiG2P (`fastthaig2p_ipa.json`, **Apache-2.0**, converted to Latin romanization + tone digits `1`–`5` with abbreviations and 25 curated phrases), TNC word frequencies (`tnc_freq.txt`, listed as **CC0-1.0** in PyThaiNLP `corpus_license.md`, used for ranking weights only; downstream redistributors should verify upstream TNC terms), and distributed via PyThaiNLP (**Apache-2.0**). See **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)** for full notices, modification disclosures, and the complete Apache-2.0 license text.
+- **Derived lexicon (`thai_roman.words.dict.yaml`)**: Built from FastThaiG2P (`fastthaig2p_ipa.json`, **Apache-2.0**, converted to Latin romanization + tone digits `1`–`5` with abbreviations and 26 curated entries including place names), TNC word frequencies (`tnc_freq.txt`, listed as **CC0-1.0** in PyThaiNLP `corpus_license.md`, used for ranking weights only; downstream redistributors should verify upstream TNC terms), and distributed via PyThaiNLP (**Apache-2.0**). See **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)** for full notices, modification disclosures, and the complete Apache-2.0 license text.
 
 #### Acknowledgements
 - **[Rime Input Method Engine (中州韻)](https://rime.im/)**: thanks to GONG Chen (@lotem) and the Rime open-source community.

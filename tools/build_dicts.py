@@ -315,6 +315,7 @@ def build_words_dict() -> None:
         ("ประเทศไทย", "pra2 theet3 thai1", 950000),
         ("กรุงเทพมหานคร", "krung1 theep3 ma4 haa5 na4 khoon1", 920000),
         ("กรุงเทพฯ", "krung1 theep3", 930000),
+        ("ชลบุรี", "chon1 bu2 rii1", 5),  # TNC 未收錄，沿用 unmatched 的預設權重
         ("ภาษาไทย", "phaa1 saa5 thai1", 920000),
         ("ยินดีที่ได้รู้จัก", "yin1 dii1 thii3 dai3 ruu4 chak2", 850000),
         ("เท่าไหร่", "thao3 rai2", 880000),
